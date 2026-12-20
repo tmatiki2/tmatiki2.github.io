@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thomas Ngare Matiki</title>
+<meta name="claude:search" content="A personal research website for a civil engineering Ph.D. candidate working on artificial intelligence, digital twins and autonomous drone inspection, including reinforcement-learning human–drone collaboration of structures. It lists open-source GitHub software with framework figures and flight videos, journal publications, talks and contact links. A title band over photos of a suspension bridge and a dam, with a rotating photo mosaic of field tests, teaching and lab life sits above a photo gallery and clean white sections, like an academic portfolio or lab homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0d1220,#e8ecff);--mute:light-dark(#4a5470,#a3acc9);--zone:light-dark(#eef2ff,#141a33);--line:light-dark(#d5ddf5,#28305a);--co:#1240e0;--co2:light-dark(#1240e0,#7d9bff);--acc:#ff6a2b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+a{color:var(--co2)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid currentColor}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#0c2fb0;color:#fff;padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;margin-right:auto}
+nav .scroll{display:flex;gap:4px;overflow-x:auto}
+nav .scroll a{flex:none;color:#dfe6ff;text-decoration:none;padding:10px 10px;border-radius:6px;font-weight:500;white-space:nowrap}
+nav .scroll a:hover{background:#ffffff1f;color:#fff}
+</style>
+<nav><div class="wrap"><b>Thomas N. Matiki</b><div class="scroll">
+<a href="#life">Life</a><a href="#research">Research</a><a href="#software">Software</a><a href="#hrc">Human–drone</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{background:#10161f;color:#fff;padding-bottom:0;position:relative;isolation:isolate;overflow:hidden}
+.bgimg{position:absolute;inset:0;z-index:-2;background-size:cover;background-repeat:no-repeat}
+.b1{background-image:url(img/hero_bridge.jpg);background-position:center 35%}
+.b2{background-image:url(img/hero_dam.jpg);background-position:center 45%;opacity:0;animation:xf 24s ease-in-out infinite}
+@keyframes xf{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.b2{animation:none}}
+@media(max-width:820px){.hero::before{background:#0b1018c2}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b1018e6 0%,#0b1018b3 45%,#0b101840 75%,#0b101826 100%),linear-gradient(0deg,#0b1018cc 0%,#0b101800 30%)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.who{display:flex;align-items:center;gap:18px;margin-bottom:18px}.who .me{margin:0;flex:none;width:104px;height:104px}.hi{font:500 17px/1.4 "Space Grotesk",system-ui,sans-serif;color:#dbe3ff;max-width:30ch}
+.hero h1{font-size:clamp(38px,5.4vw,58px);font-weight:700}
+.hero .role{font-size:18px;color:#dbe3ff;margin:14px 0 18px}
+.hero p{max-width:60ch;color:#eef2ff;margin:0 0 24px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.hero .btn{color:#fff}.hero .btn.solid{background:#fff;color:var(--co);border-color:#fff}
+.mosaic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:5/4.4}
+.tile{margin:0;position:relative;overflow:hidden;border-radius:14px;background:#0b2a9c;box-shadow:0 14px 34px #0004}
+.t1{grid-row:1/3}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease,transform 7s ease;transform:scale(1.06)}
+.tile img.on{opacity:1;transform:scale(1)}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-size:13px;line-height:1.35;color:#fff;background:linear-gradient(transparent,#000a);margin:0}
+.me{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #fff;margin-bottom:18px;display:block;box-shadow:0 8px 24px #0003}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(24px,4vw,40px);border-top:1px solid #ffffff40}
+.stats div{background:#0b101870;padding:18px 14px 22px;border-left:1px solid #ffffff30}.stats div:first-child{border-left:0}
+.stats strong{display:block;font:600 clamp(30px,4vw,44px)/1 "Space Grotesk",system-ui,sans-serif}
+.stats span{color:#dbe3ff;font-size:14px}
+@media(max-width:820px){.hero .top{grid-template-columns:1fr}.mosaic{aspect-ratio:4/4}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<header class="band hero" id="top"><div class="bgimg b1" aria-hidden="true"></div><div class="bgimg b2" aria-hidden="true"></div><div class="wrap top">
+<div>
+<div class="who"><img class="me" src="img/me.jpg" alt="Portrait of Thomas Ngare Matiki" width="132" height="132"><span class="hi"><span style="white-space:nowrap">Digital twins&nbsp;·</span> <span style="white-space:nowrap">Autonomous drone inspection&nbsp;·</span> <span style="white-space:nowrap">Structural health monitoring&nbsp;·</span> <span style="white-space:nowrap">Artificial intelligence</span></span></div>
+<h1>Thomas Ngare Matiki</h1>
+<div class="role">Ph.D. Candidate, Civil and Environmental Engineering, University of Illinois Urbana-Champaign · EIT</div>
+<p>I build living digital twins of real structures from field images, use them to guide autonomous drone inspection where GPS fails, and turn what the drones see into engineering models and condition ratings. Advised by Prof. Billie F. Spencer, Jr., Smart Structures Technology Laboratory. Graduating May 2027.</p>
+<div class="btns">
+<a class="btn solid" href="https://github.com/tmatiki2/">GitHub</a>
+<a class="btn" href="https://scholar.google.com/citations?user=sXDPASAAAAAJ&amp;hl=en">Google Scholar</a>
+<a class="btn" href="https://www.linkedin.com/in/thomas-ngare-908581177/">LinkedIn</a>
+</div>
+</div>
+<div class="mosaic" aria-label="Photos from field tests, bridge instrumentation, teaching and lab life">
+<figure class="tile t1" data-set="0"></figure>
+<figure class="tile t2" data-set="1"></figure>
+<figure class="tile t3" data-set="2"></figure>
+</div>
+</div>
+<div class="wrap stats">
+<div><strong>6</strong><span>first-author journal articles</span></div>
+<div><strong>4</strong><span>open-source research codebases</span></div>
+<div><strong>82</strong><span>Google Scholar citations (Dec. 2026)</span></div>
+</div>
+</header>
+
+<style>
+#life{background:#081f80;color:#fff;padding-block:clamp(30px,4vw,56px)}
+#life h2{color:#fff}
+#life .lead{color:#c9d4ff}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gal figure{flex:none;width:min-content;margin:0;scroll-snap-align:start}
+.gal img{height:clamp(220px,30vw,320px);width:auto;max-width:82vw;object-fit:cover;border-radius:12px;display:block}
+.gal figcaption{font-size:14px;color:#dbe3ff;margin-top:8px}
+.galnav{display:flex;gap:10px;margin-top:10px}
+.galnav button{min-width:44px;min-height:44px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.galhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+</style>
+<section class="band" id="life"><div class="wrap">
+<div class="galhead"><div><h2>In the field, the classroom and the community</h2><p class="lead" style="margin-bottom:18px">Flight tests, bridge instrumentation, teaching, outreach and the people I work with.</p></div>
+<div class="galnav"><button id="gp" aria-label="Previous photos">&larr;</button><button id="gn" aria-label="Next photos">&rarr;</button></div></div>
+<div class="gal" id="gal" tabindex="0" aria-label="Photo gallery"></div>
+</div></section>
+
+<style>
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.loop article{background:var(--zone);padding:22px;border-right:2px solid var(--bg);position:relative}
+.loop article:last-child{border-right:0}
+.loop h3{font-size:22px;color:var(--co2)}
+.loop .verb{font-weight:600;margin:4px 0 10px}
+.loop p{margin:0;font-size:15px;color:var(--mute)}
+.loop .fig{display:block;margin-top:14px;font:600 20px "Space Grotesk",system-ui,sans-serif;color:var(--ink)}
+.back{margin-top:12px;display:flex;align-items:center;gap:10px;color:var(--mute);font-size:15px}
+.back i{flex:1;height:2px;background:linear-gradient(90deg,var(--co2),var(--acc))}
+.agenda{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;border-top:2px solid var(--ink);padding-top:24px}
+.agenda h3{font-size:26px}
+figure{margin:0}figure img{width:100%;height:auto;display:block;border-radius:8px;background:#fff}figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.note{margin-top:28px;padding:18px 22px;border-left:4px solid var(--co);background:var(--zone);border-radius:0 10px 10px 0;max-width:900px}
+.css{margin:8px 0 28px;border:1px solid var(--line);border-radius:12px;padding:clamp(10px,2vw,20px);background:#fff}.css figcaption{color:#4a5470}
+.agenda ul{margin:0;padding-left:20px}.agenda li{margin-bottom:8px}
+@media(max-width:860px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop article{border-bottom:2px solid var(--bg)}.agenda{grid-template-columns:1fr}}
+@media(max-width:480px){.loop{grid-template-columns:1fr}.loop article{border-right:0}}
+</style>
+<section class="band" id="research"><div class="wrap">
+<h2>One closed loop, from images to condition</h2>
+<p class="lead">My doctoral work treats the digital twin as a working part of the inspection, not just a 3D model. Four methods connect into a loop: the twin is built, kept current, used to fly the drone, and used to measure what the drone finds.</p>
+<figure class="css"><img src="img/thesis.jpg" alt="Ph.D. framework: the physical twin is inspected by a camera-equipped UAV; inspection data feed the graphics-based digital twin for twin creation, model updating (LiNeMesh, RMR) and condition assessment (INAF); the twin returns navigation data to the UAV (GBDTpose); RL human–UAV targeting is ongoing work" loading="lazy"><figcaption>Ph.D. framework: a digital twin system for autonomous UAV inspection and condition assessment. Green tags mark where each published method fits; the dashed tag is ongoing work.</figcaption></figure>
+<div class="loop" id="loop"></div>
+<div class="back"><span>INAF writes new findings back into the twin</span><i></i><span>LiNeMesh</span></div>
+<div class="note"><b>Overarching goal: CitySwarmSense.</b> My long-term research goal scales this same loop from one structure and one drone to city-wide networks of structures, kept current by self-updating digital twins and inspected by teams of cooperating robots.</div>
+</div></section>
+
+<style>
+#software{background:var(--zone)}
+.repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.repo{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.repo h3{font-size:24px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.repo h3 small{font:500 14px Inter;color:var(--mute)}
+.repo p{margin:0}
+.fw{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}.fw figcaption{color:#4a5470;font-size:13px;margin-top:4px}
+.repo ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.repo .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.repo .btn{font-size:15px;min-height:42px}
+.repo .btn.solid{background:var(--co);border-color:var(--co);color:#fff}
+.tag{font:600 13px Inter;padding:3px 10px;border-radius:99px;background:light-dark(#fff0e8,#3a1d10);color:light-dark(#b23d00,#ffb48f)}
+.demo{margin-top:40px}.demo h3{font-size:28px;margin-bottom:10px}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+video{width:100%;height:auto;display:block;border-radius:10px;background:#000;aspect-ratio:16/9}
+@media(max-width:760px){.repos,.vids{grid-template-columns:1fr}}
+</style>
+<section class="band" id="software"><div class="wrap">
+<h2>Open-source software</h2>
+<p class="lead">Each method is released with code, and where possible trained weights and evaluation data, so results can be reproduced and built on. All repositories are on <a href="https://github.com/tmatiki2/">github.com/tmatiki2</a>.</p>
+<div class="repos" id="repos"></div>
+<div class="demo">
+<h3>Digital twin vs. fiducial markers</h3>
+<p class="lead" style="margin-bottom:18px">Both drones fly the same programmed side-to-side path along the laboratory truss bridge. The benchmark needs AprilTags and checkerboards taped all along the structure, which is impractical on real bridges, dams and lock gates. GBDTpose localizes against the digital twin of the structure itself, so the bridge stays bare.</p>
+<div class="vids">
+<figure><video controls muted playsinline preload="metadata" poster="img/gbdt_poster.jpg"><source src="vid/gbdtpose_lateral.mp4" type="video/mp4"></video><figcaption><b>GBDTpose:</b> side-to-side navigation using the digital twin, no markers</figcaption></figure>
+<figure><video controls muted playsinline preload="metadata" poster="img/fid_poster.jpg"><source src="vid/fiducial_side.mp4" type="video/mp4"></video><figcaption><b>Benchmark:</b> Intel T265 VIO-SLAM side-to-side navigation with fiducial markers</figcaption></figure>
+</div></div>
+</div></section>
+
+<style>
+#hrc{background:light-dark(#f4f6ff,#0b1233)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 30px;padding:0;list-style:none;counter-reset:f}
+.flow li{background:light-dark(#fff,#121b46);border:1px solid light-dark(#dfe5ff,#26306a);border-radius:12px;padding:16px 18px;counter-increment:f}
+.flow li::before{content:counter(f);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--co);color:#fff;font:600 15px "Space Grotesk",system-ui,sans-serif;margin-bottom:8px}
+.flow b{display:block;font:600 18px "Space Grotesk",system-ui,sans-serif;margin-bottom:4px}
+.flow span{font-size:15px;color:light-dark(#4a5578,#b9c3ea)}
+.rlh{font-size:22px;margin:26px 0 6px}
+.sims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.reals{display:grid;grid-template-columns:1fr;gap:22px;max-width:1000px}
+#hrc figure{margin:0}#hrc video{width:100%;display:block;border-radius:10px;background:#000;aspect-ratio:16/9}.reals video{aspect-ratio:1280/500!important}
+#hrc figcaption{font-size:14px;color:light-dark(#4a5578,#b9c3ea);margin-top:8px}
+.ongoing{display:inline-block;font:600 13px Inter;padding:3px 10px;border-radius:99px;background:light-dark(#fff0e8,#3a1d10);color:light-dark(#b23d00,#ffb48f);margin-bottom:12px}
+@media(max-width:860px){.flow,.sims,.reals{grid-template-columns:1fr}}
+</style>
+<section class="band" id="hrc"><div class="wrap">
+<span class="ongoing">Ongoing work</span>
+<h2>Point, don't climb: human–drone collaborative inspection</h2>
+<p class="lead">An inspector who spots a possible defect should not have to climb, or fly a drone by hand, to get close to it. In my current work, the inspector simply marks the defect on the drone's camera image. No 3D coordinates are needed. A reinforcement learning (RL) policy then flies the drone to that target while avoiding obstacles, and the inspector can change the target at any time during the flight. The digital twin is the training ground: the policy is developed and tested in simulated environments before it flies the real drone. This work feeds the cooperative-planning thrust of my research agenda.</p>
+<ol class="flow">
+<li><b>Mark the defect</b><span>The inspector clicks the target on the live image. The drone needs only its pixel location.</span></li>
+<li><b>RL policy flies</b><span>The policy picks each move from the camera views, keeps the target in sight and avoids obstacles.</span></li>
+<li><b>Retarget mid-flight</b><span>A new target can be marked at any time, and the drone re-plans online.</span></li>
+</ol>
+<h3 class="rlh">Simulation: reaching targets around obstacles</h3>
+<p style="margin:0 0 14px">Each episode shows the third-person view, the drone's three camera views with the target in red, and the step-by-step reward and distance to target.</p>
+<div class="sims">
+<figure><video controls muted playsinline preload="none" poster="img/rl_sim1.jpg"><source src="vid/rl_sim1.mp4" type="video/mp4"></video><figcaption>Cluttered scene with stacked obstacles</figcaption></figure>
+<figure><video controls muted playsinline preload="none" poster="img/rl_sim2.jpg"><source src="vid/rl_sim2.mp4" type="video/mp4"></video><figcaption>Indoor space with obstacles along the path</figcaption></figure>
+<figure><video controls muted playsinline preload="none" poster="img/rl_sim3.jpg"><source src="vid/rl_sim3.mp4" type="video/mp4"></video><figcaption>Indoor hall: multi-step approach to the target</figcaption></figure>
+</div>
+<h3 class="rlh">Real flights: changing the target during flight</h3>
+<p style="margin:0 0 14px">Onboard views from the two front fisheye cameras (Intel T265) and the rear camera. The green marker is the target the inspector selected. Midway through each flight a new target is chosen behind the drone, and the policy switches to it without landing.</p>
+<div class="reals">
+<figure><video controls muted playsinline preload="none" poster="img/rl_real1.jpg"><source src="vid/rl_real1.mp4" type="video/mp4"></video><figcaption>Flight 1: target on the truss, then a new target behind the drone (2× speed)</figcaption></figure>
+<figure><video controls muted playsinline preload="none" poster="img/rl_real2.jpg"><source src="vid/rl_real2.mp4" type="video/mp4"></video><figcaption>Flight 2: repeat trial with a different first target (2× speed)</figcaption></figure>
+</div>
+</div></section>
+
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font:500 15px Inter;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.pubs .yr{font:600 20px "Space Grotesk",system-ui,sans-serif;color:var(--co2)}
+.pubs .t{font-weight:600;font-size:17px;margin:0 0 4px}
+.pubs .a{color:var(--mute);font-size:15px;margin:0}
+.pubs .v{font-size:15px;margin:2px 0 8px}
+.pubs .v em{font-style:italic}
+.pubs .l{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;font-weight:500}
+.pubs .l a{min-height:32px;display:inline-flex;align-items:center}
+@media(max-width:520px){.pubs li{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band" id="publications"><div class="wrap">
+<h2>Journal publications</h2>
+<p class="lead">Six first-author articles (five published, one under review) and two co-authored articles. Citation counts are on <a href="https://scholar.google.com/citations?user=sXDPASAAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+<div class="filters" role="group" aria-label="Filter publications">
+<button id="f-all" data-f="all" aria-pressed="true">All (8)</button>
+<button id="f-first" data-f="first" aria-pressed="false">First author (6)</button>
+<button id="f-co" data-f="co" aria-pressed="false">Co-authored (2)</button>
+</div>
+<ul class="pubs" id="pubs"></ul>
+</div></section>
+
+<style>
+#talks{background:var(--zone)}
+.talks{display:grid;gap:0}
+.talks div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+.talks time{font:600 16px "Space Grotesk",system-ui,sans-serif;color:var(--co2)}
+.talks p{margin:0}.talks small{display:block;color:var(--mute);font-size:14px}
+.award{color:var(--acc);font-weight:600}
+@media(max-width:520px){.talks div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="talks"><div class="wrap">
+<h2>Talks and workshops</h2>
+<div class="talks" id="tl"></div>
+</div></section>
+
+<style>
+#contact{background:#0c2fb0;color:#fff}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+#contact h2{color:#fff}
+#contact p{color:#dbe3ff;margin:0 0 10px}
+#contact a{color:#fff}
+.cards{display:grid;gap:10px}
+.cards div{background:#ffffff14;border-radius:10px;padding:14px 16px}
+.cards b{display:block;font-size:14px;color:#c9d4ff;font-weight:500}
+footer{background:#081f80;color:#c9d4ff;font-size:14px;padding:18px max(5vw,16px)}
+@media(max-width:760px){#contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contact"><div class="wrap">
+<div>
+<h2>Get in touch</h2>
+<p>I am finishing my Ph.D. in May 2027 and am open to faculty, national laboratory and industry R&amp;D roles in digital twins, autonomous inspection and AI for infrastructure.</p>
+<p>Smart Structures Technology Laboratory, Department of Civil and Environmental Engineering, University of Illinois Urbana-Champaign, 205 N. Mathews Ave., Urbana, IL 61801.</p>
+</div>
+<div class="cards">
+<div><b>Email</b><a href="mailto:tmatiki2@illinois.edu">tmatiki2@illinois.edu</a></div>
+<div><b>Code</b><a href="https://github.com/tmatiki2/">github.com/tmatiki2</a></div>
+<div><b>Citations</b><a href="https://scholar.google.com/citations?user=sXDPASAAAAAJ&amp;hl=en">Google Scholar profile</a></div>
+<div><b>Profile</b><a href="https://www.linkedin.com/in/thomas-ngare-908581177/">LinkedIn</a></div>
+</div>
+</div></section>
+<footer><div class="wrap">© 2026 Thomas Ngare Matiki · University of Illinois Urbana-Champaign</div></footer>
+
+<script>
+{
+
+const P='img/p/';
+const photos={drone:['Field-testing a drone on campus',1],mahomet:['Instrumenting the Mahomet bridge for system identification',0],mahomet2:['Mahomet bridge test with Structural Dynamics II students',0],presentations:['Structural Dynamics II project presentations',0],sstl:['With colleagues from the Smart Structures Technology Laboratory',1],friends:['Dinner with friends',0],group:['Lab group gathering',0],summer:['Summer program for upcoming civil engineers: K\'NEX towers under ground motion',1],shake:['Outreach: shake-table tests of student-built towers',1]};
+const sets=[['drone','summer','shake','sstl'],['mahomet','mahomet2'],['presentations','friends','group']];
+const tiles=[...document.querySelectorAll('.tile')];
+tiles.forEach((t,k)=>{t.innerHTML=sets[k].map((n,i)=>`<img src="${P}${n}.jpg" alt="${photos[n][0]}"${i?' loading="lazy"':''}${i?'':' class="on"'}>`).join('')+`<figcaption>${photos[sets[k][0]][0]}</figcaption>`});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!still){const idx=[0,0,0];let turn=0;setInterval(()=>{const k=turn%3;turn++;const t=tiles[k],imgs=t.querySelectorAll('img');if(imgs.length<2)return;imgs[idx[k]].classList.remove('on');idx[k]=(idx[k]+1)%imgs.length;imgs[idx[k]].classList.add('on');t.querySelector('figcaption').textContent=photos[sets[k][idx[k]]][0]},2600)}
+const order=['drone','mahomet','mahomet2','presentations','summer','shake','sstl','friends','group'];
+const gal=document.getElementById('gal');
+gal.innerHTML=order.map(n=>`<figure class="${photos[n][1]?'tall':''}"><img src="${P}${n}.jpg" alt="${photos[n][0]}" loading="lazy"><figcaption>${photos[n][0]}</figcaption></figure>`).join('');
+const step=d=>gal.scrollBy({left:d*Math.min(gal.clientWidth*0.8,700),behavior:still?'auto':'smooth'});
+document.getElementById('gp').addEventListener('click',()=>step(-1));document.getElementById('gn').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const G='https://github.com/tmatiki2/';
+const loop=[
+ ['LiNeMesh','builds the twin','Turns structural line diagrams and multi-view, uncalibrated field images into finite element-ready meshes in a single pass.','Mesh export to Abaqus and VTK'],
+ ['RMR','keeps it current','Rectify-Match-Reconstruct: neural homography alignment for dense, metric 3D reconstruction that textures and updates the twin.','Over 90% fewer matching errors'],
+ ['GBDTpose','flies the drone','Uses the graphics-based digital twin as a map, so the drone localizes itself without GPS under decks and inside structures.','5–50 cm drift-free accuracy'],
+ ['INAF','measures defects','Iterative Neural Alignment with Feedback calibrates drone images against the twin for physical defect measurement.','Millimeter-level cable sag, UIUC Smart Bridge']
+];
+document.getElementById('loop').innerHTML=loop.map(([n,v,d,f])=>`<article><h3>${n}</h3><div class="verb">${v}</div><p>${d}</p><span class="fig">${f}</span></article>`).join('');
+
+const figs={LiNeMesh:['img/linemesh.jpg','LiNeMesh framework: UAV images and a structural line diagram prior feed a mesh generation network that outputs an analysis-ready finite element mesh, compared with conventional image-based 3D reconstruction'],RMR:['img/rmr.jpg','RMR framework: image rectification, dense matching, camera pose estimation and triangulation'],GBDTpose:['img/gbdt.jpg','GBDTpose framework: digital-twin design, dataset generation, preprocessing, neural model training and pose regression'],INAF:['img/inaf.jpg','INAF framework: alignment and feedback networks iteratively calibrate a query image against the digital twin']};
+const repos=[
+ ['LiNeMesh','Line-diagram-informed neural mesh generation','Under review','Neural finite element mesh generation from line diagrams and multi-view uncalibrated images.',['Training, evaluation and mesh export code (Abaqus, VTK)','Synthetic data generation code','Trained weights and evaluation data'],null,'Automation in Construction (under review)'],
+ ['RMR','Rectify-Match-Reconstruct','ISPRS J. Photogramm. Remote Sens., 2026','Dense, accurate metric 3D reconstruction through neural homography alignment.',['Code that reproduces the published results','Homography preconditioning for any matching model'],'https://www.sciencedirect.com/science/article/abs/pii/S0924271626003102','Read the paper'],
+ ['GBDTpose','Digital-twin UAV localization','Robotics and Autonomous Systems, 2026','Drone localization in GPS-denied civil infrastructure using an updatable graphics-based digital twin.',['Siamese pose-regression network','Example flight videos'],'https://www.sciencedirect.com/science/article/abs/pii/S0921889026002423','Read the paper'],
+ ['INAF','Iterative Neural Alignment with Feedback','Advanced Engineering Informatics, 2026','AI-based image calibration for noncontact structural condition assessment and defect measurement.',['Alignment and Feedback networks','Synthetic training data pipeline from BIM'],'https://www.sciencedirect.com/science/article/abs/pii/S1474034625009814','Read the paper']
+];
+document.getElementById('repos').innerHTML=repos.map(([n,s,j,d,items,url,lab])=>`<div class="repo"><h3>${n}<small>${s}</small></h3><div><span class="tag">${j}</span></div>${figs[n]?`<figure class="fw"><img src="${figs[n][0]}" alt="${figs[n][1]}" loading="lazy"><figcaption>Framework figure${n==='LiNeMesh'?' (manuscript under review)':' from the paper'}</figcaption></figure>`:''}<p>${d}</p><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul><div class="links"><a class="btn solid" href="${G}${n}">View on GitHub</a>${url?`<a class="btn" href="${url}">${lab}</a>`:''}</div></div>`).join('');
+
+const me='<b>T. Matiki</b>';
+const pubs=[
+ ['first','Review','LiNeMesh: Line-diagram-informed neural mesh generation from multi-view uncalibrated images',`${me}, Z. Yao, A. Ray, S. Wang, Y. Narazaki, B.F. Spencer Jr.`,'<em>Automation in Construction</em>, under review',null,'LiNeMesh'],
+ ['first','2026','Rectify-Match-Reconstruct (RMR): Framework for dense and accurate metric 3D reconstruction via neural homography alignment',`${me}, Z. Yao, S. Wang, Y. Narazaki, B.F. Spencer Jr.`,'<em>ISPRS Journal of Photogrammetry and Remote Sensing</em>, 239, 223–243','https://www.sciencedirect.com/science/article/abs/pii/S0924271626003102','RMR'],
+ ['first','2026','Adaptive neural pose regression enabled by updatable graphics-based digital twin for robust UAV localization in GPS-denied civil infrastructure',`${me}, Y. Narazaki, G. Chowdhary, B.F. Spencer Jr.`,'<em>Robotics and Autonomous Systems</em>, 204, 105570','https://www.sciencedirect.com/science/article/abs/pii/S0921889026002423','GBDTpose'],
+ ['co','2026','Three-dimensional damage visualization of civil structures via Gaussian splatting-enabled digital twins',`S. Wang, X. Nie, Y. Narazaki, ${me}, B.F. Spencer Jr.`,'<em>Engineering Structures</em>','https://arxiv.org/abs/2602.16713',null],
+ ['first','2026','AI-enabled image calibration for noncontact structural condition assessment',`${me}, T.B. Fillmore, S. Wang, Y. Narazaki, B.F. Spencer Jr.`,'<em>Advanced Engineering Informatics</em>, 69, 104088','https://www.sciencedirect.com/science/article/abs/pii/S1474034625009814','INAF'],
+ ['first','2026','Digital twin approach for drift-free UAV localization in GPS-denied environments',`${me}, Y. Narazaki, G. Chowdhary, B.F. Spencer Jr.`,'<em>ASCE Journal of Computing in Civil Engineering</em>, 40(1), 04025123','https://doi.org/10.1061/JCCEE5.CPENG-7010',null],
+ ['first','2024','A graphics-based digital twin (GBDT) framework for accurate UAV localization in GPS-denied environments',`${me}, Y. Narazaki, G. Chowdhary, B.F. Spencer Jr.`,'<em>Advances in Structural Engineering</em>, 27(16), 2879–2900','https://doi.org/10.1177/13694332241291256',null],
+ ['co','2022','A graphics-based digital twin framework for computer vision-based post-earthquake structural inspection and evaluation using unmanned aerial vehicles',`S. Wang, C. Rodgers, G. Zhai, ${me}, B. Welsh, A. Najafi, J. Wang, Y. Narazaki, V. Hoskere, B.F. Spencer Jr.`,'<em>Journal of Infrastructure Intelligence and Resilience</em>, 1(1), 100003','https://www.sciencedirect.com/science/article/pii/S2772991522000032',null]
+];
+const ul=document.getElementById('pubs');
+const draw=f=>{ul.innerHTML=pubs.filter(p=>f==='all'||p[0]===f).map(([k,y,t,a,v,u,c])=>`<li><div class="yr">${y}</div><div><p class="t">${t}</p><p class="a">${a}</p><p class="v">${v}</p>${u||c?`<div class="l">${u?`<a href="${u}">Paper</a>`:''}${c?`<a href="${G}${c}">Code</a>`:''}</div>`:''}</div></li>`).join('')};
+draw('all');
+for(const b of document.querySelectorAll('.filters button'))b.addEventListener('click',()=>{for(const o of document.querySelectorAll('.filters button'))o.setAttribute('aria-pressed',o===b);draw(b.dataset.f)});
+addEventListener('claude:export',e=>e.detail.setRows('#pubs',pubs.map(p=>({Year:p[1],Title:p[2],Authors:p[3].replace(/<[^>]+>/g,''),Venue:p[4].replace(/<[^>]+>/g,''),Paper:p[5]||'',Code:p[6]?G+p[6]:''}))));
+
+const talks=[
+ ['Nov 2025','AI-enabled image calibration for noncontact structural condition assessment','8th Midwest Smart Structures Colloquium, Purdue University',true],
+ ['May 2025','Digital twin approach for drift-free UAV localization in GPS-denied environments','7th Midwest Smart Structures Colloquium, University of Illinois Urbana-Champaign'],
+ ['Sep 2024','A digital twin framework for drift-free UAV navigation in GPS-denied environments to enhance automation of civil infrastructure inspection','U.S. Army Corps of Engineers / Academic Coordinator Partnership 2nd-Year Review, San Diego'],
+ ['Apr 2024','Development and application of semantic landmarks for accurate and robust UAV localization in GPS-denied environments','6th Midwest Smart Structures Colloquium, Purdue University'],
+ ['Apr 2023','A graphics-based digital twin framework for UAV-based autonomous navigation and sensing: case study of the UIUC CEE Smart Bridge','5th Midwest Smart Structures Colloquium, University of Illinois Urbana-Champaign'],
+ ['Apr 2023','Vision-based non-contact displacement measurement for model updating: The Dalles miter gate (with S. Wang)','USACE Structural Health Monitoring Tech Transfer Workshop, Louisville']
+];
+document.getElementById('tl').innerHTML=talks.map(([d,t,w,a])=>`<div><time>${d}</time><p>${t}${a?' <span class="award">· First place</span>':''}<small>${w}</small></p></div>`).join('');
+}
+</script>
+</body>
+</html>
